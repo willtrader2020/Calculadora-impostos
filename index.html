@@ -1,13 +1,19 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR" style="--safe-area-inset-top: 0.0px; --safe-area-inset-bottom: 47.272728px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px; --app-safe-area-inset-bottom: 47.272728px; --twsa-safe-area-inset-top: 0.0px; --twsa-safe-area-inset-bottom: 47.272728px; --twsa-safe-area-inset-left: 0px; --twsa-safe-area-inset-right: 0px;"><head><style>:root{--header-height:0px;--bottom-padding:47px}body{padding-top:var(--header-height,0)}</style><script>!function(){var r=document.getElementById('root');if(!r)return;new MutationObserver(function(m,o){if(r.children.length>0){document.body.style.paddingTop='0';o.disconnect()}}).observe(r,{childList:true})}()</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b5c46">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Impostos">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <title>Calculadora de Impostos — Nano, MEI, CNPJ técnico e Simples</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef3f1; --panel:#ffffff; --ink:#12211c; --muted:#5a6d66; --line:#d5e0da;
@@ -104,7 +110,766 @@ summary{cursor:pointer;font-weight:800;font-size:14.5px;min-height:36px;display:
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.presets,.zip .actions,.toast{display:none}body{background:#fff}}
 </style>
-</head>
+<script>(function(){
+  try {
+    if (window.__fwaSpacesAudioControlInstalled) return;
+    window.__fwaSpacesAudioControlInstalled = true;
+    window.__fwaSpacesAudioCtxs = window.__fwaSpacesAudioCtxs || [];
+    ['AudioContext','webkitAudioContext'].forEach(function(name){
+      var AC = window[name];
+      if (typeof AC !== 'function' || AC.__fwaPatched) return;
+      AC.__fwaPatched = true;
+      window[name] = new Proxy(AC, {
+        construct: function(target, args, newTarget){
+          var ctx = Reflect.construct(target, args, newTarget);
+          try { window.__fwaSpacesAudioCtxs.push(ctx); } catch(e){}
+          return ctx;
+        }
+      });
+    });
+    window.__fwaSpacesSetAudioPaused = function(paused){
+      if (paused){ try{ if (window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){} }
+      try {
+        var media = document.querySelectorAll('video,audio');
+        if (paused){
+          var autoPaused = [];
+          for (var i=0;i<media.length;i++){
+            if (!media[i].paused){ try{ media[i].pause(); autoPaused.push(media[i]); }catch(e){} }
+          }
+          window.__fwaSpacesAutoPausedMedia = autoPaused;
+        } else {
+          var prev = window.__fwaSpacesAutoPausedMedia || [];
+          for (var k=0;k<prev.length;k++){
+            try{ var pr = prev[k].play(); if (pr && pr.catch) pr.catch(function(){}); }catch(e){}
+          }
+          window.__fwaSpacesAutoPausedMedia = [];
+        }
+      } catch(e){}
+      try {
+        var ctxs = window.__fwaSpacesAudioCtxs || [];
+        for (var j=0;j<ctxs.length;j++){
+          try {
+            if (paused){ if (ctxs[j].state === 'running') ctxs[j].suspend(); }
+            else { if (ctxs[j].state === 'suspended') ctxs[j].resume(); }
+          } catch(e){}
+        }
+      } catch(e){}
+    };
+  } catch(e){}
+})();</script><script>(function(){
+  try {
+    if (window.__fwaSpacesTtsInstalled) return;
+    if (window.speechSynthesis && window.SpeechSynthesisUtterance) return;
+    window.__fwaSpacesTtsInstalled = true;
+
+    function bridge(){ return window._fwaSpacesTts; }
+    function token(){ return typeof __fbAndroidBridgeAuthToken !== 'undefined' ? __fbAndroidBridgeAuthToken : ''; }
+
+    var utterances = {};
+    var seq = 0;
+    var voices = [];
+
+    function Utterance(text){
+      this.text = text || '';
+      this.lang = '';
+      this.voice = null;
+      this.volume = 1;
+      this.rate = 1;
+      this.pitch = 1;
+      this.onstart = null; this.onend = null; this.onerror = null;
+      this.onpause = null; this.onresume = null; this.onboundary = null; this.onmark = null;
+      this._listeners = {};
+    }
+    Utterance.prototype.addEventListener = function(type, cb){
+      (this._listeners[type] = this._listeners[type] || []).push(cb);
+    };
+    Utterance.prototype.removeEventListener = function(type, cb){
+      var a = this._listeners[type]; if(!a) return;
+      var i = a.indexOf(cb); if(i>=0) a.splice(i,1);
+    };
+    Utterance.prototype._emit = function(type){
+      var ev; try { ev = new Event(type); } catch(e){ ev = {type:type}; }
+      var h = this['on'+type]; if (typeof h === 'function'){ try{ h.call(this, ev); }catch(e){} }
+      var a = this._listeners[type];
+      if (a){ for (var i=0;i<a.length;i++){ try{ a[i].call(this, ev); }catch(e){} } }
+    };
+
+    function Voice(o){
+      this.voiceURI = o.voiceURI; this.name = o.name; this.lang = o.lang;
+      this.localService = !!o.localService; this['default'] = !!o['default'];
+    }
+
+    var synth = {
+      pending: false,
+      speaking: false,
+      paused: false,
+      onvoiceschanged: null,
+      speak: function(u){
+        if (!u) return;
+        var id = 'u' + (++seq);
+        u._id = id;
+        utterances[id] = u;
+        synth.pending = true;
+        var voiceName = (u.voice && u.voice.name) ? u.voice.name : '';
+        var br = bridge();
+        try {
+          if (br && br.speak) {
+            br.speak(token(), id, String(u.text||''), String(u.lang||''), voiceName,
+              Number(u.rate)||1, Number(u.pitch)||1, (u.volume==null?1:Number(u.volume)));
+          }
+        } catch(e){ synth.pending = false; }
+      },
+      cancel: function(){
+        synth.pending = false; synth.speaking = false; synth.paused = false;
+        utterances = {};
+        var br = bridge(); try { if (br && br.cancel) br.cancel(token()); } catch(e){}
+      },
+      pause: function(){
+        synth.paused = true;
+        var br = bridge(); try { if (br && br.cancel) br.cancel(token()); } catch(e){}
+      },
+      resume: function(){ synth.paused = false; },
+      getVoices: function(){
+        if (!voices.length){ var br = bridge(); try { if (br && br.requestVoices) br.requestVoices(token()); } catch(e){} }
+        return voices.slice();
+      }
+    };
+
+    window.__fwaSpacesTtsEvent = function(id, type){
+      var u = utterances[id];
+      if (type === 'start'){ synth.pending = false; synth.speaking = true; }
+      else if (type === 'end' || type === 'error'){ synth.pending = false; synth.speaking = false; delete utterances[id]; }
+      if (u) u._emit(type);
+    };
+    window.__fwaSpacesTtsSetVoices = function(jsonStr){
+      try {
+        var arr = JSON.parse(jsonStr) || [];
+        voices = arr.map(function(o){ return new Voice(o); });
+        if (typeof synth.onvoiceschanged === 'function'){ try{ synth.onvoiceschanged(); }catch(e){} }
+        try { window.dispatchEvent(new Event('voiceschanged')); } catch(e){}
+      } catch(e){}
+    };
+
+    window.SpeechSynthesisUtterance = Utterance;
+    window.speechSynthesis = synth;
+
+    var br = bridge(); try { if (br && br.requestVoices) br.requestVoices(token()); } catch(e){}
+  } catch(e){}
+})();</script><script>(function() {
+  if (window !== window.top || !window._fwaSpacesShare || window.__hatchSpacesShareInstalled) return;
+  window.__hatchSpacesShareInstalled = true;
+  var originalShare = navigator.share ? navigator.share.bind(navigator) : null;
+  var originalCanShare = navigator.canShare ? navigator.canShare.bind(navigator) : null;
+  var chatPromptLinkPrefix = 'https://muse.ai/chat?prompt=';
+  var pending = null;
+  function finish(request, error) {
+    if (pending !== request) return;
+    pending = null;
+    clearTimeout(request.timeout);
+    if (request.reader.readyState === FileReader.LOADING) request.reader.abort();
+    if (error) request.reject(error); else request.resolve();
+  }
+  window.__fwaSpacesResolveShare = function(json) {
+    var result;
+    try { result = JSON.parse(json); } catch (error) { return; }
+    if (!pending || result.id !== pending.id) return;
+    finish(pending, result.error ? new DOMException('Unable to share file', result.error) : null);
+  };
+  function storyLink(value) {
+    return value.indexOf(chatPromptLinkPrefix) === 0 ? value : null;
+  }
+  function shareableFile(data) {
+    var files = data && data.files;
+    var file = files && files.length === 1 ? files[0] : null;
+    return file instanceof File &&
+      (file.type.indexOf('image/') === 0 || file.type.indexOf('video/') === 0) &&
+      file.size > 0 && file.size <= 26214400 ? file : null;
+  }
+  navigator.canShare = function(data) {
+    if (window._fwaSpacesShare && shareableFile(data)) return true;
+    return originalCanShare ? originalCanShare(data) : false;
+  };
+  navigator.share = function(data) {
+    var file = shareableFile(data);
+    if (!file || !window._fwaSpacesShare) {
+      return originalShare ? originalShare(data) :
+        Promise.reject(new DOMException('Share is not supported', 'NotSupportedError'));
+    }
+    if (!navigator.userActivation || !navigator.userActivation.isActive) {
+      return Promise.reject(new DOMException('Sharing requires a user gesture', 'NotAllowedError'));
+    }
+    if (pending) return Promise.reject(new DOMException('A share is in progress', 'InvalidStateError'));
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      var id = Date.now().toString(36) + Math.random().toString(36).slice(2);
+      var request = {id: id, reader: reader, resolve: resolve, reject: reject};
+      pending = request;
+      function startTimeout() {
+        clearTimeout(request.timeout);
+        request.timeout = setTimeout(function() {
+          finish(request, new DOMException('Share timed out', 'AbortError'));
+        }, 35000);
+      }
+      startTimeout();
+      reader.onload = function() {
+        if (pending !== request) return;
+        try {
+          startTimeout();
+          var token = typeof __fbAndroidBridgeAuthToken !== 'undefined' ? __fbAndroidBridgeAuthToken : '';
+          var message = {
+            type: file.type,
+            name: String(file.name || '').slice(0, 256),
+            title: String(data.title || document.title || '').slice(0, 256),
+            data: String(reader.result || '')
+          };
+          var link = data.url ? storyLink(String(data.url)) : null;
+          if (link) message.url = link;
+          var error = window._fwaSpacesShare.share(token, request.id, JSON.stringify(message));
+          if (error) finish(request, new DOMException('Unable to share file', error));
+        } catch (error) { finish(request, error); }
+      };
+      reader.onerror = reader.onabort = function() {
+        finish(request, reader.error || new DOMException('File read aborted', 'AbortError'));
+      };
+      try { reader.readAsDataURL(file); } catch (error) { finish(request, error); }
+    });
+  };
+})();</script><script>(function() {
+  try {
+    if (window.__fwaSpacesAuthPatched) {
+      return true;
+    }
+    window.__fwaSpacesAuthPatched = true;
+
+    var spacesRoutePrefix = "/spaces/v2/";
+    var nestedSpaceEndpoints = {
+      "action": true,
+      "actions": true,
+      "activities": true,
+      "activities_stream": true,
+      "action_stream": true
+    };
+
+    function resolveCurrentSpacePathPrefix() {
+      var currentPath = window.location.pathname || "";
+      if (currentPath.indexOf(spacesRoutePrefix) !== 0) {
+        return null;
+      }
+
+      var relativePath = currentPath.slice(spacesRoutePrefix.length);
+      var slashIndex = relativePath.indexOf("/");
+      if (slashIndex <= 0) {
+        return null;
+      }
+
+      return spacesRoutePrefix + relativePath.slice(0, slashIndex + 1);
+    }
+
+    function rewriteSpacesUrl(urlLike) {
+      if (!urlLike) {
+        return urlLike;
+      }
+
+      var url;
+      try {
+        url = new URL(String(urlLike), window.location.href);
+      } catch (e) {
+        return urlLike;
+      }
+
+      if (url.origin !== window.location.origin) {
+        return urlLike;
+      }
+
+      if (!url.pathname || url.pathname.indexOf(spacesRoutePrefix) !== 0) {
+        return urlLike;
+      }
+
+      var currentSpacePathPrefix = resolveCurrentSpacePathPrefix();
+      var relativePath = url.pathname.slice(spacesRoutePrefix.length);
+      if (
+        currentSpacePathPrefix &&
+        url.pathname.indexOf(currentSpacePathPrefix) !== 0 &&
+        relativePath &&
+        relativePath.indexOf("/") === -1 &&
+        nestedSpaceEndpoints[relativePath]
+      ) {
+        url.pathname = currentSpacePathPrefix + relativePath;
+      }
+
+      return url.toString();
+    }
+
+    function isSpacesOriginUrl(urlLike) {
+      try {
+        var u = new URL(String(urlLike), window.location.href);
+        return u.origin === window.location.origin &&
+               u.pathname &&
+               u.pathname.indexOf(spacesRoutePrefix) === 0;
+      } catch (e) { return false; }
+    }
+
+    // Non-GET Spaces-origin requests (POST/PUT/PATCH/DELETE — e.g. /actions,
+    // /actions_stream) can't ride the native GET-only shouldInterceptRequest proxy, so they
+    // are forwarded to the SpacesActionResponseBridge, which runs them over the VM_JWT
+    // transport (Noise). Sending them from the WebView directly would reach the VM through
+    // nginx/authd. GET/HEAD stay on the native proxy.
+    window.__fwaSpacesActionResolvers = window.__fwaSpacesActionResolvers || {};
+    // A random base per page load keeps a reply still in flight from before a reload from
+    // settling the reloaded page's request with the same id.
+    window.__fwaSpacesReqSeq = window.__fwaSpacesReqSeq || Math.floor(Math.random() * 1e9) * 1000;
+
+    function __fwaB64ToBytes(b64) {
+      var bin = atob(b64 || "");
+      var len = bin.length;
+      var bytes = new Uint8Array(len);
+      for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function __fwaBytesToB64(bytes) {
+      var bin = "";
+      var CHUNK = 0x8000;
+      for (var i = 0; i < bytes.length; i += CHUNK) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+      }
+      return btoa(bin);
+    }
+
+    window.__fwaSpacesResolveAction = function(id, status, statusText, headersJson, bodyB64, ok, isError) {
+      var pending = window.__fwaSpacesActionResolvers[id];
+      if (!pending) return;
+      delete window.__fwaSpacesActionResolvers[id];
+      if (isError) {
+        pending.reject(new TypeError("Spaces bridge request failed"));
+        return;
+      }
+      try {
+        var headers = {};
+        try {
+          var parsed = JSON.parse(headersJson || "{}");
+          for (var k in parsed) {
+            if (Object.prototype.hasOwnProperty.call(parsed, k)) headers[k] = parsed[k];
+          }
+        } catch (e) {}
+        var resp = new Response(__fwaB64ToBytes(bodyB64), {
+          status: status,
+          statusText: statusText || "",
+          headers: headers,
+        });
+        pending.resolve(resp);
+      } catch (e) {
+        pending.reject(e);
+      }
+    };
+
+    function __fwaBridgeAvailable() {
+      return typeof _fwaSpacesActionResponse !== "undefined" &&
+        _fwaSpacesActionResponse &&
+        typeof _fwaSpacesActionResponse.sendRequest === "function";
+    }
+
+    function __fwaBlobViewerAvailable() {
+      return typeof _fwaSpacesBlobViewer !== "undefined" &&
+        _fwaSpacesBlobViewer &&
+        typeof _fwaSpacesBlobViewer.beginBlob === "function";
+    }
+
+    // A blob: URL is only resolvable in this document's context; a same-origin VM URL needs
+    // this WebView's auth (it 401s in an external browser). Both are resolved here — reading
+    // the bytes in-context — and handed to native, rather than forwarding the URL to a
+    // separate browser. Truly external URLs are left for the caller to open in WowBrowser.
+    function __fwaIsDocumentLocalUrl(urlLike) {
+      return /^(blob|data):/i.test(String(urlLike));
+    }
+
+    function __fwaShouldViewNatively(urlLike) {
+      try {
+        if (__fwaIsDocumentLocalUrl(urlLike)) return true;
+        var u = new URL(String(urlLike), window.location.href);
+        return (u.protocol === "http:" || u.protocol === "https:") &&
+          u.origin === window.location.origin;
+      } catch (e) { return false; }
+    }
+
+    var __FWA_BLOB_CHUNK_BYTES = 1048576;
+
+    function __fwaStreamBlobToNative(blob, suggestedName, save) {
+      var bridgeToken = typeof __fbAndroidBridgeAuthToken !== "undefined" ? __fbAndroidBridgeAuthToken : "";
+      var mime = (blob && blob.type) ? blob.type : "";
+      var total = blob.size;
+      var transferId = _fwaSpacesBlobViewer.beginBlob(
+        bridgeToken, mime, suggestedName || "", total, !!save);
+      if (!transferId) return Promise.resolve();
+      var offset = 0;
+      function pump() {
+        if (offset >= total) {
+          _fwaSpacesBlobViewer.endBlob(bridgeToken, transferId);
+          return Promise.resolve();
+        }
+        var end = Math.min(offset + __FWA_BLOB_CHUNK_BYTES, total);
+        return blob.slice(offset, end).arrayBuffer().then(function(buf) {
+          if (!_fwaSpacesBlobViewer.writeBlobChunk(
+                transferId, __fwaBytesToB64(new Uint8Array(buf)))) {
+            return;
+          }
+          offset = end;
+          return pump();
+        });
+      }
+      return pump().catch(function(e) {
+        try { _fwaSpacesBlobViewer.abortBlob(transferId); } catch (e2) {}
+      });
+    }
+
+    function __fwaResolveAndViewNatively(url, suggestedName, save) {
+      try {
+        if (!__fwaBlobViewerAvailable()) return false;
+        if (save && !suggestedName && !__fwaIsDocumentLocalUrl(url)) {
+          try {
+            suggestedName = decodeURIComponent(
+              new URL(String(url), window.location.href).pathname.split("/").pop() || "");
+          } catch (e) {}
+        }
+        fetch(url)
+          .then(function(r) {
+            if (!r.ok) throw new TypeError("HTTP " + r.status);
+            return r.blob();
+          })
+          .then(function(blob) { return __fwaStreamBlobToNative(blob, suggestedName, save); })
+          .catch(function(e) {
+            console.error("Space blob viewer could not load a link: " + (e && e.message));
+          });
+        return true;
+      } catch (e) { return false; }
+    }
+
+    window.__fwaSpacesViewNatively = __fwaResolveAndViewNatively;
+
+    function __fwaReadBody(rawBody) {
+      return new Promise(function(resolve) {
+        try {
+          if (rawBody == null) { resolve({payload: "", isB64: false}); return; }
+          if (typeof rawBody === "string") { resolve({payload: rawBody, isB64: false}); return; }
+          if (typeof URLSearchParams !== "undefined" && rawBody instanceof URLSearchParams) {
+            resolve({payload: rawBody.toString(), isB64: false}); return;
+          }
+          if (typeof Blob !== "undefined" && rawBody instanceof Blob) {
+            rawBody.arrayBuffer().then(function(buf) {
+              resolve({payload: __fwaBytesToB64(new Uint8Array(buf)), isB64: true});
+            }, function() { resolve({payload: "", isB64: false}); });
+            return;
+          }
+          if (rawBody instanceof ArrayBuffer) {
+            resolve({payload: __fwaBytesToB64(new Uint8Array(rawBody)), isB64: true}); return;
+          }
+          if (rawBody && rawBody.buffer instanceof ArrayBuffer) {
+            resolve({payload: __fwaBytesToB64(new Uint8Array(rawBody.buffer)), isB64: true}); return;
+          }
+          resolve({payload: String(rawBody), isB64: false});
+        } catch (e) { resolve({payload: "", isB64: false}); }
+      });
+    }
+
+    function __fwaHeadersToObject(h) {
+      var obj = {};
+      try {
+        if (!h) return obj;
+        var hd = (typeof Headers !== "undefined" && h instanceof Headers) ? h : new Headers(h);
+        hd.forEach(function(v, k) { obj[k] = v; });
+      } catch (e) {}
+      return obj;
+    }
+
+    // SecureWebView injects the bridge token asynchronously once the page is 20% loaded, so a
+    // Space that writes as soon as it starts (a cached cold load) can run before it lands.
+    var __fwaBridgeToken = new Promise(function(resolve) {
+      if (typeof __fbAndroidBridgeAuthToken !== "undefined") { resolve(__fbAndroidBridgeAuthToken); return; }
+      window.addEventListener("__fbAndroidBridgeAuthTokenInjected", function() {
+        resolve(__fbAndroidBridgeAuthToken);
+      }, {once: true});
+      setTimeout(function() { resolve(""); }, 5000);
+    });
+
+    function __fwaBridgeSend(targetUrl, method, headersObj, rawBody) {
+      return Promise.all([__fwaReadBody(rawBody), __fwaBridgeToken]).then(function(ready) {
+        var bodyInfo = ready[0];
+        var bridgeToken = ready[1] || (typeof __fbAndroidBridgeAuthToken !== "undefined" ? __fbAndroidBridgeAuthToken : "");
+        return new Promise(function(resolve, reject) {
+          if (!__fwaBridgeAvailable()) { reject(new TypeError("Spaces bridge unavailable")); return; }
+          var requestId = "" + (++window.__fwaSpacesReqSeq);
+          window.__fwaSpacesActionResolvers[requestId] = {resolve: resolve, reject: reject};
+          try {
+            _fwaSpacesActionResponse.sendRequest(
+              bridgeToken, requestId, targetUrl, method,
+              JSON.stringify(headersObj || {}), bodyInfo.payload, !!bodyInfo.isB64);
+          } catch (e) {
+            delete window.__fwaSpacesActionResolvers[requestId];
+            reject(e);
+          }
+        });
+      });
+    }
+
+    var originalFetch = window.fetch;
+    if (typeof originalFetch === "function") {
+      window.fetch = function(input, init) {
+        try {
+          var isReq = typeof Request !== "undefined" && input instanceof Request;
+          var method = ((init && init.method) || (isReq && input.method) || "GET").toUpperCase();
+          var targetUrl;
+          if (isReq) {
+            var rewrittenRequestUrl = rewriteSpacesUrl(input.url);
+            if (rewrittenRequestUrl !== input.url) {
+              input = new Request(rewrittenRequestUrl, input);
+            }
+            targetUrl = input.url;
+          } else {
+            input = rewriteSpacesUrl(input);
+            targetUrl = input;
+          }
+          if (isSpacesOriginUrl(targetUrl) && method !== "GET" && method !== "HEAD" &&
+              __fwaBridgeAvailable()) {
+            var headersObj = {};
+            if (isReq) headersObj = __fwaHeadersToObject(input.headers);
+            if (init && init.headers) {
+              var overlay = __fwaHeadersToObject(init.headers);
+              for (var hk in overlay) headersObj[hk] = overlay[hk];
+            }
+            var rawBody = (init && "body" in init) ? init.body : null;
+            if (rawBody == null && isReq) {
+              return input.clone().arrayBuffer().then(function(buf) {
+                var hasBody = buf && buf.byteLength > 0;
+                return __fwaBridgeSend(targetUrl, method, headersObj, hasBody ? buf : null);
+              });
+            }
+            return __fwaBridgeSend(targetUrl, method, headersObj, rawBody);
+          }
+        } catch (e) {}
+        return originalFetch.call(this, input, init);
+      };
+    }
+
+    function __fwaApplyXhrResponse(xhr, resp, buf) {
+      try {
+        var bytes = new Uint8Array(buf);
+        var text = new TextDecoder().decode(bytes);
+        var headerStr = "";
+        try { resp.headers.forEach(function(v, k) { headerStr += k + ": " + v + "\r\n"; }); } catch (e) {}
+        Object.defineProperty(xhr, "readyState", {configurable: true, get: function() { return 4; }});
+        Object.defineProperty(xhr, "status", {configurable: true, get: function() { return resp.status; }});
+        Object.defineProperty(xhr, "statusText", {configurable: true, get: function() { return resp.statusText || ""; }});
+        Object.defineProperty(xhr, "responseText", {configurable: true, get: function() { return text; }});
+        Object.defineProperty(xhr, "responseURL", {configurable: true, get: function() { return resp.url || ""; }});
+        Object.defineProperty(xhr, "response", {configurable: true, get: function() {
+          var t = xhr.responseType;
+          if (t === "arraybuffer") return buf;
+          if (t === "json") { try { return JSON.parse(text); } catch (e) { return null; } }
+          return text;
+        }});
+        xhr.getAllResponseHeaders = function() { return headerStr; };
+        xhr.getResponseHeader = function(name) { try { return resp.headers.get(name); } catch (e) { return null; } };
+        __fwaFireXhr(xhr, false);
+      } catch (e) { __fwaApplyXhrError(xhr); }
+    }
+
+    function __fwaApplyXhrError(xhr) {
+      try {
+        Object.defineProperty(xhr, "readyState", {configurable: true, get: function() { return 4; }});
+        Object.defineProperty(xhr, "status", {configurable: true, get: function() { return 0; }});
+        __fwaFireXhr(xhr, true);
+      } catch (e) {}
+    }
+
+    function __fwaFireXhr(xhr, isError) {
+      try { if (typeof xhr.onreadystatechange === "function") xhr.onreadystatechange(); } catch (e) {}
+      try { xhr.dispatchEvent(new Event("readystatechange")); } catch (e) {}
+      if (isError) {
+        try { if (typeof xhr.onerror === "function") xhr.onerror(new Event("error")); } catch (e) {}
+        try { xhr.dispatchEvent(new Event("error")); } catch (e) {}
+      } else {
+        try { if (typeof xhr.onload === "function") xhr.onload(new Event("load")); } catch (e) {}
+        try { xhr.dispatchEvent(new Event("load")); } catch (e) {}
+      }
+      try { if (typeof xhr.onloadend === "function") xhr.onloadend(new Event("loadend")); } catch (e) {}
+      try { xhr.dispatchEvent(new Event("loadend")); } catch (e) {}
+    }
+
+    if (typeof XMLHttpRequest !== "undefined" && XMLHttpRequest.prototype) {
+      var originalXhrOpen = XMLHttpRequest.prototype.open;
+      var originalXhrSend = XMLHttpRequest.prototype.send;
+      var originalXhrSetHeader = XMLHttpRequest.prototype.setRequestHeader;
+      XMLHttpRequest.prototype.open = function(method, url) {
+        var rewrittenUrl = rewriteSpacesUrl(url);
+        arguments[1] = rewrittenUrl;
+        var m = (method || "GET").toUpperCase();
+        this.__fwaSpacesMethod = m;
+        this.__fwaSpacesUrl = rewrittenUrl;
+        this.__fwaSpacesIsSpaces = isSpacesOriginUrl(rewrittenUrl);
+        this.__fwaSpacesReqHeaders = {};
+        this.__fwaSpacesBridge = this.__fwaSpacesIsSpaces && m !== "GET" && m !== "HEAD" &&
+          __fwaBridgeAvailable();
+        return originalXhrOpen.apply(this, arguments);
+      };
+      XMLHttpRequest.prototype.setRequestHeader = function(name, value) {
+        try { if (this.__fwaSpacesReqHeaders) this.__fwaSpacesReqHeaders[name] = value; } catch (e) {}
+        if (this.__fwaSpacesBridge) return;
+        return originalXhrSetHeader.apply(this, arguments);
+      };
+      XMLHttpRequest.prototype.send = function(body) {
+        var xhr = this;
+        if (xhr.__fwaSpacesBridge) {
+          __fwaBridgeSend(xhr.__fwaSpacesUrl, xhr.__fwaSpacesMethod, xhr.__fwaSpacesReqHeaders || {},
+              body != null ? body : null)
+            .then(function(resp) {
+              return resp.arrayBuffer().then(function(buf) { __fwaApplyXhrResponse(xhr, resp, buf); });
+            })
+            .catch(function() { __fwaApplyXhrError(xhr); });
+          return;
+        }
+        return originalXhrSend.apply(this, arguments);
+      };
+      // Restore original `open` reference for callers that introspected it.
+      XMLHttpRequest.prototype.open.__fwaOriginal = originalXhrOpen;
+    }
+
+    function patchFormAction(form) {
+      if (!form || typeof form.action !== "string") {
+        return;
+      }
+      form.action = rewriteSpacesUrl(form.action);
+    }
+
+    if (typeof HTMLFormElement !== "undefined" && HTMLFormElement.prototype) {
+      var originalFormSubmit = HTMLFormElement.prototype.submit;
+      HTMLFormElement.prototype.submit = function() {
+        patchFormAction(this);
+        return originalFormSubmit.apply(this, arguments);
+      };
+
+      if (typeof HTMLFormElement.prototype.requestSubmit === "function") {
+        var originalRequestSubmit = HTMLFormElement.prototype.requestSubmit;
+        HTMLFormElement.prototype.requestSubmit = function() {
+          patchFormAction(this);
+          return originalRequestSubmit.apply(this, arguments);
+        };
+      }
+    }
+
+    document.addEventListener(
+      "submit",
+      function(event) {
+        patchFormAction(event.target);
+      },
+      true
+    );
+
+    document.addEventListener(
+      "click",
+      function(event) {
+        if (!event.target || typeof event.target.closest !== "function") {
+          return;
+        }
+        var anchor = event.target.closest("a[href]");
+        if (!anchor || typeof anchor.href !== "string") {
+          try {
+            var clickedText =
+              event.target && typeof event.target.innerText === "string"
+                ? String(event.target.innerText).trim()
+                : "";
+            if (/^(https?:\/\/|www\.)\S+$/i.test(clickedText)) {
+              var bridgeToken = typeof __fbAndroidBridgeAuthToken !== 'undefined' ? __fbAndroidBridgeAuthToken : '';
+              _fwaSpacesTouchBridge.onPlainTextUrlClick(bridgeToken, clickedText);
+            }
+          } catch (e) {}
+          return;
+        }
+        var href = anchor.href;
+        var opensNewWindow = anchor.target === "_blank" ||
+          (typeof anchor.hasAttribute === "function" && anchor.hasAttribute("download"));
+        if (__fwaBlobViewerAvailable() &&
+            (__fwaIsDocumentLocalUrl(href) ||
+              (opensNewWindow && __fwaShouldViewNatively(href)))) {
+          event.preventDefault();
+          event.stopPropagation();
+          var dl = (typeof anchor.getAttribute === "function") ?
+            anchor.getAttribute("download") : null;
+          __fwaResolveAndViewNatively(href, dl || "", dl !== null);
+          return;
+        }
+        anchor.href = rewriteSpacesUrl(anchor.href);
+      },
+      true
+    );
+
+    function __fwaViewDetachedAnchorNatively(anchor) {
+      var href = anchor.href;
+      if (anchor.isConnected || typeof href !== "string" || !__fwaBlobViewerAvailable()) {
+        return false;
+      }
+      var dl = anchor.getAttribute("download");
+      if (!__fwaIsDocumentLocalUrl(href) &&
+          !((dl !== null || anchor.target === "_blank") && __fwaShouldViewNatively(href))) {
+        return false;
+      }
+      return __fwaResolveAndViewNatively(href, dl || "", dl !== null);
+    }
+
+    if (typeof HTMLAnchorElement !== "undefined" && HTMLAnchorElement.prototype) {
+      if (typeof HTMLAnchorElement.prototype.click === "function") {
+        var originalAnchorClick = HTMLAnchorElement.prototype.click;
+        HTMLAnchorElement.prototype.click = function() {
+          try {
+            if (__fwaViewDetachedAnchorNatively(this)) return;
+          } catch (e) {
+            console.error("Space link click interception failed: " + (e && e.message));
+          }
+          return originalAnchorClick.apply(this, arguments);
+        };
+      }
+      if (typeof HTMLAnchorElement.prototype.dispatchEvent === "function") {
+        var originalAnchorDispatch = HTMLAnchorElement.prototype.dispatchEvent;
+        HTMLAnchorElement.prototype.dispatchEvent = function(event) {
+          try {
+            if (event && event.type === "click" && __fwaViewDetachedAnchorNatively(this)) {
+              return false;
+            }
+          } catch (e) {
+            console.error("Space link click interception failed: " + (e && e.message));
+          }
+          return originalAnchorDispatch.apply(this, arguments);
+        };
+      }
+    }
+
+    if (typeof window.open === "function") {
+      var originalWindowOpen = window.open;
+      window.open = function(url) {
+        try {
+          if (typeof url === "string" && __fwaBlobViewerAvailable() &&
+              __fwaShouldViewNatively(url)) {
+            __fwaResolveAndViewNatively(url, "", false);
+            return { closed: false, close: function(){}, focus: function(){},
+              blur: function(){}, postMessage: function(){} };
+          }
+        } catch (e) {}
+        arguments[0] = rewriteSpacesUrl(url);
+        return originalWindowOpen.apply(window, arguments);
+      };
+    }
+
+    if (navigator && typeof navigator.sendBeacon === "function") {
+      var originalSendBeacon = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = function(url, data) {
+        return originalSendBeacon(rewriteSpacesUrl(url), data);
+      };
+    }
+
+    return true;
+  } catch (e) {
+    return false;
+  }
+})();</script></head>
 <body>
 <main class="wrap">
   <header class="hero">
@@ -119,22 +884,22 @@ summary{cursor:pointer;font-weight:800;font-size:14.5px;min-height:36px;display:
       <p class="sub">Mude qualquer campo e o resultado recalcula na hora.</p>
 
       <label for="prof">Profissão / atividade</label>
-      <select id="prof"></select>
-      <div class="hint" id="profHint"></div>
+      <select id="prof"><optgroup label="Transporte por aplicativo"><option value="entregador">Entregador / motoboy (carga)</option><option value="mototaxi">Mototáxi / motorista de aplicativo (passageiros)</option></optgroup><optgroup label="Profissões liberais regulamentadas (sem MEI)"><option value="fisio">Fisioterapeuta</option><option value="psico">Psicólogo(a)</option><option value="dentista">Dentista</option><option value="medico">Médico(a)</option><option value="advogado">Advogado(a)</option><option value="contador">Contador(a)</option><option value="liberal">Outra profissão liberal regulamentada</option></optgroup><optgroup label="Serviços e comércio (podem ser MEI)"><option value="designer">Designer</option><option value="programador">Programador(a) / desenvolvedor(a)</option><option value="consultor">Consultor(a)</option><option value="personal">Personal trainer</option><option value="cabeleireiro">Cabeleireiro(a) / barbeiro(a)</option><option value="manicure">Manicure / pedicure</option><option value="eletricista">Eletricista</option><option value="encanador">Encanador(a)</option><option value="pedreiro">Pedreiro(a)</option><option value="pintor">Pintor(a)</option><option value="diarista">Diarista</option><option value="vendedor">Vendedor(a) / comércio</option><option value="lanchonete">Lanchonete / alimentação</option><option value="artesao">Artesão(ã)</option><option value="fotografo">Fotógrafo(a)</option><option value="professor">Professor(a) particular</option><option value="outra-mei">Outra atividade permitida no MEI</option></optgroup></select>
+      <div class="hint" id="profHint">Atividade permitida no MEI. Só 25% do faturamento conta para o limite do nanoempreendedor e 40% é tributável no IRPF.</div>
 
       <label for="fat">Faturamento mensal (bruto)</label>
       <div class="money"><span>R$</span><input id="fat" type="number" inputmode="decimal" min="0" step="50" value="5000"></div>
       <input id="fatRange" type="range" min="500" max="30000" step="100" value="5000" aria-label="Ajustar faturamento">
-      <div class="presets" id="presets"></div>
+      <div class="presets" id="presets"><button type="button">Entregador · R$ 5.000</button><button type="button">Meta R$ 300/dia · R$ 7.800</button><button type="button">Mototáxi · R$ 7.800</button><button type="button">Fisioterapeuta · R$ 7.000</button><button type="button">Cabeleireiro · R$ 4.000</button><button type="button">Lanchonete · R$ 9.000</button></div>
 
       <label>Ano da simulação</label>
       <div class="seg" role="group" aria-label="Ano">
         <button type="button" id="ano2026" aria-pressed="false">2026</button>
         <button type="button" id="ano2027" aria-pressed="true">2027</button>
       </div>
-      <div class="hint" id="anoHint"></div>
+      <div class="hint" id="anoHint">Teto do MEI em 2027: R$ 110.000/ano (ainda depende de confirmação oficial). Limite do nano: R$ 55.000/ano.</div>
 
-      <details open>
+      <details open="">
         <summary>Ajustes finos (alíquotas e custos)</summary>
         <div class="adv">
           <div><label for="cbs">CBS/IBS regime regular (%)</label><input id="cbs" type="number" inputmode="decimal" min="0" step="0.1" value="10.5"></div>
@@ -149,23 +914,24 @@ summary{cursor:pointer;font-weight:800;font-size:14.5px;min-height:36px;display:
     </section>
 
     <section aria-label="Resultado">
-      <div class="verdict" id="verdict"></div>
-      <div class="cards" id="cards"></div>
-      <div class="facts" id="facts"></div>
+      <div class="verdict" id="verdict"><div class="k">Melhor opção válida para Entregador / motoboy · R$&nbsp;5.000,00/mês · 2027</div><div class="big">Nanoempreendedor: R$&nbsp;0,00/mês</div><p>R$&nbsp;0,00 por ano, ou 0,0% do faturamento. Nesse cenário o custo estimado de impostos é zero — o cuidado é declarar certo e guardar os comprovantes.</p></div>
+      <div class="cards" id="cards"><article class="card best"><span class="besttag">★ MAIS BARATA</span><span class="badge ok">✓ CABE</span><h3>Nanoempreendedor</h3><p class="desc">Pessoa física pequena: sem CBS/IBS, sem CNPJ técnico, sem DAS.</p><div class="price">R$&nbsp;0,00<small> /mês</small></div><div class="peryear">R$&nbsp;0,00 por ano · 0,0% do faturamento</div><div class="bar"><i style="width:2%"></i></div><div class="rows"><div><span>CBS/IBS</span><b>R$&nbsp;0,00</b></div><div><span>DAS / empresa</span><b>R$&nbsp;0,00</b></div><div><span>IRPF estimado/mês</span><b>R$&nbsp;0,00</b></div></div><div class="why">Você está dentro do limite: contam R$&nbsp;15.000,00/ano de um máximo de R$&nbsp;55.000,00.</div></article><article class="card"><span class="badge ok">✓ CABE</span><h3>MEI</h3><p class="desc">Microempreendedor individual: DAS fixo mensal, com INSS incluído.</p><div class="price">R$&nbsp;86,05<small> /mês</small></div><div class="peryear">R$&nbsp;1.032,60 por ano · 1,7% do faturamento</div><div class="bar"><i style="width:9.56111111111111%"></i></div><div class="rows"><div><span>DAS (com INSS)</span><b>R$&nbsp;86,05</b></div><div><span>CBS/IBS à parte</span><b>R$&nbsp;0,00</b></div><div><span>IRPF estimado/mês</span><b>R$&nbsp;0,00</b></div></div><div class="why">Atividade permitida e faturamento dentro do teto de R$&nbsp;110.000,00/ano.</div></article><article class="card"><span class="badge ok">✓ CABE</span><h3>Pessoa física + CNPJ técnico</h3><p class="desc">Regime regular da Reforma: paga CBS/IBS sobre o faturamento, sem abrir empresa.</p><div class="price">R$&nbsp;525,00<small> /mês</small></div><div class="peryear">R$&nbsp;6.300,00 por ano · 10,5% do faturamento</div><div class="bar"><i style="width:58.333333333333336%"></i></div><div class="rows"><div><span>CBS/IBS (10,50% efetivo)</span><b>R$&nbsp;525,00</b></div><div><span>DAS / empresa</span><b>R$&nbsp;0,00</b></div><div><span>IRPF estimado/mês</span><b>R$&nbsp;0,00</b></div></div><div class="why warn">Cabe, mas é desnecessário enquanto você couber como nanoempreendedor.</div></article><article class="card"><span class="badge ok">✓ CABE</span><h3>Simples Nacional (ME/EPP)</h3><p class="desc">Empresa no Simples: DAS em percentual sobre o faturamento, com contador e pró-labore.</p><div class="price">R$&nbsp;900,00<small> /mês</small></div><div class="peryear">R$&nbsp;10.800,00 por ano · 18,0% do faturamento</div><div class="bar"><i style="width:100%"></i></div><div class="rows"><div><span>DAS do Simples (6%)</span><b>R$&nbsp;300,00</b></div><div><span>Contador + pró-labore</span><b>R$&nbsp;600,00</b></div><div><span>IRPF da pessoa física</span><b>R$&nbsp;0,00</b></div></div><div class="why">Cabe como ME/EPP (limite de R$ 4,8 milhões/ano).</div></article></div>
+      <div class="facts" id="facts"><div class="fact"><div class="k">Faturamento anual</div><div class="v">R$&nbsp;60.000,00</div><div class="d">R$&nbsp;5.000,00 × 12 meses</div></div><div class="fact"><div class="k">Conta p/ limite nano</div><div class="v">R$&nbsp;15.000,00</div><div class="d">Só 25% conta (transporte por aplicativo)</div></div><div class="fact"><div class="k">Folga no nano</div><div class="v">R$&nbsp;40.000,00</div><div class="d">Ainda pode faturar mais R$&nbsp;13.333,33/mês</div></div><div class="fact"><div class="k">IRPF tributável/ano</div><div class="v">R$&nbsp;24.000,00</div><div class="d">Até R$ 60 mil: IRPF zerado pela Lei 15.270/2025</div></div></div>
     </section>
   </div>
 
   <section class="zip">
-    <h2>Levar para o GitHub e virar app (ZIP)</h2>
-    <p>Esta calculadora é um arquivo único e autossuficiente. Baixe o ZIP com o código-fonte, um <b>README</b> com o passo a passo e um <b>manifest</b> para instalar como app (PWA).</p>
+    <h2>Versão PWA pronta para gerar o APK</h2>
+    <p>Baixe o ZIP com tudo que o <b>PWABuilder</b> precisa: <b>index.html</b>, <b>manifest.json</b>, <b>sw.js</b> (service worker, funciona offline), <b>ícones</b> 192×192 e 512×512 e um <b>README</b> com o passo a passo.</p>
     <ol>
       <li>Baixe o ZIP e descompacte.</li>
-      <li>Crie um repositório no GitHub e suba os arquivos (ou <i>git push</i>).</li>
-      <li>Em <b>Settings → Pages</b>, publique a partir da branch principal — a calculadora fica online.</li>
-      <li>Para virar app Android: abra a URL publicada no <b>PWABuilder</b> e gere o pacote, ou embrulhe o <i>index.html</i> com <b>Capacitor</b> e compile no GitHub Actions.</li>
+      <li>No mesmo repositório <b>Calculadora-impostos</b>, suba <b>index.html</b> (substituindo o atual), <b>manifest.json</b>, <b>sw.js</b>, <b>icon-192.png</b> e <b>icon-512.png</b> — todos na raiz, sem pasta — e confirme o commit.</li>
+      <li>Em <b>Settings → Pages</b>, confirme a publicação a partir da branch <b>main</b>, pasta <b>/(root)</b>, e espere 1–2 minutos.</li>
+      <li>Abra <b>pwabuilder.com</b>, cole o link publicado <b>https://willtrader2020.github.io/Calculadora-impostos/</b> e toque em <b>Start</b>.</li>
+      <li>Toque em <b>Package For Stores → Android</b>, gere o pacote e baixe — dentro dele vem o APK para instalar no celular.</li>
     </ol>
     <div class="actions">
-      <button class="btn primary" id="btnZip" type="button">⬇ Baixar ZIP do código-fonte</button>
+      <button class="btn primary" id="btnZip" type="button">⬇ Baixar ZIP PWA (pronto pro APK)</button>
       <button class="btn ghost" id="btnCopy" type="button">Copiar resumo do resultado</button>
     </div>
   </section>
@@ -363,6 +1129,14 @@ $("ano2026").onclick=function(){state.ano=2026;calc()};
 $("ano2027").onclick=function(){state.ano=2027;calc()};
 aplicarProfissao();calc();
 
+/* ---------- PWA: service worker (só em http/https; nunca quebra a página) ---------- */
+try{
+  var proto=new URL(document.baseURI).protocol;
+  if((proto==="http:"||proto==="https:")&&"serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+}catch(e){}
+
 /* ---------- Toast ---------- */
 var toastTimer;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
@@ -385,7 +1159,7 @@ function crc32(bytes){var c=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)c=CRC_TABL
 function makeZip(files){
   var enc=new TextEncoder(),chunks=[],central=[],offset=0;
   files.forEach(function(f){
-    var name=enc.encode(f.name),data=enc.encode(f.content),crc=crc32(data);
+    var name=enc.encode(f.name),data=typeof f.content==="string"?enc.encode(f.content):f.content,crc=crc32(data);
     var h=new DataView(new ArrayBuffer(30));
     h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);
     h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);
@@ -404,42 +1178,145 @@ function makeZip(files){
   end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
   return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),{type:"application/zip"});
 }
+/* ---------- Ícones PNG do PWA (desenhados na hora, entram no ZIP) ---------- */
+function makeIcon(size){
+  return new Promise(function(resolve,reject){
+    var cv=document.createElement("canvas");cv.width=size;cv.height=size;
+    var ctx=cv.getContext("2d");
+    var grad=ctx.createLinearGradient(0,0,size,size);
+    grad.addColorStop(0,"#0e7a5c");grad.addColorStop(1,"#083d2e");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,size,size);
+    ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="900 "+Math.round(size*0.52)+"px Archivo, Arial, sans-serif";
+    ctx.fillText("%",size/2,size*0.44);
+    ctx.fillStyle="#f2b705";
+    var w=size*0.36,h=size*0.055,x=(size-w)/2,y=size*0.73;
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,h/2);ctx.fill();}
+    else ctx.fillRect(x,y,w,h);
+    if(cv.toBlob){
+      cv.toBlob(function(blob){
+        if(!blob){reject(new Error("icon"));return;}
+        blob.arrayBuffer().then(function(buf){resolve(new Uint8Array(buf));},reject);
+      },"image/png");
+    }else{
+      var b64=cv.toDataURL("image/png").split(",")[1],bin=atob(b64),bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      resolve(bytes);
+    }
+  });
+}
 $("btnZip").onclick=function(){
   var html="<!doctype html>\n"+document.documentElement.outerHTML;
+  var manifest=JSON.stringify({
+    name:"Calculadora de Impostos",short_name:"Impostos",
+    description:"Compare nanoempreendedor, MEI, CNPJ técnico e Simples Nacional para a sua profissão.",
+    id:"./",start_url:"./index.html",scope:"./",display:"standalone",
+    orientation:"portrait",lang:"pt-BR",
+    background_color:"#0b5c46",theme_color:"#0b5c46",
+    icons:[
+      {src:"icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
+      {src:"icon-192.png",sizes:"192x192",type:"image/png",purpose:"maskable"},
+      {src:"icon-512.png",sizes:"512x512",type:"image/png",purpose:"any"},
+      {src:"icon-512.png",sizes:"512x512",type:"image/png",purpose:"maskable"}
+    ]
+  },null,2);
+  var sw=[
+"/* Calculadora de Impostos — service worker (offline) */",
+"const CACHE = 'calculadora-impostos-v1';",
+"const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];",
+"",
+"self.addEventListener('install', (event) => {",
+"  event.waitUntil(",
+"    caches.open(CACHE)",
+"      .then((cache) => Promise.allSettled(ASSETS.map((url) => cache.add(url))))",
+"      .then(() => self.skipWaiting())",
+"  );",
+"});",
+"",
+"self.addEventListener('activate', (event) => {",
+"  event.waitUntil(",
+"    caches.keys()",
+"      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))",
+"      .then(() => self.clients.claim())",
+"  );",
+"});",
+"",
+"self.addEventListener('fetch', (event) => {",
+"  if (event.request.method !== 'GET') return;",
+"  event.respondWith(",
+"    fetch(event.request)",
+"      .then((response) => {",
+"        if (response.ok && new URL(event.request.url).origin === new URL(self.registration.scope).origin) {",
+"          const copy = response.clone();",
+"          caches.open(CACHE).then((cache) => cache.put(event.request, copy));",
+"        }",
+"        return response;",
+"      })",
+"      .catch(() => caches.match(event.request, { ignoreSearch: true })",
+"        .then((hit) => hit || (event.request.mode === 'navigate'",
+"          ? caches.match('./index.html')",
+"          : Response.error())))",
+"  );",
+"});",
+""
+  ].join("\n");
   var readme=[
-"# Calculadora de Impostos — Nano, MEI, CNPJ técnico e Simples Nacional","",
-"Calculadora em um único arquivo (`index.html`), sem dependências: compara",
-"nanoempreendedor, MEI, pessoa física com CNPJ técnico e Simples Nacional",
-"para várias profissões, mostrando CABE/NÃO CABE e o custo por mês e por ano.","",
-"## Rodar localmente","",
-"Abra o `index.html` no navegador. Só isso.","",
-"## Publicar no GitHub Pages","",
-"1. Crie um repositório no GitHub e suba estes arquivos.",
-"2. Em **Settings → Pages**, escolha a branch principal e a pasta raiz.",
-"3. A calculadora fica online no endereço do GitHub Pages.","",
-"## Virar app Android","",
-"- **PWABuilder:** abra a URL publicada em pwabuilder.com e gere o pacote Android.",
-"- **Capacitor:** `npm init @capacitor/app`, copie o `index.html` para a pasta",
-"  web do projeto, adicione a plataforma Android e compile — pode automatizar",
-"  com GitHub Actions.","",
+"# Calculadora de Impostos — versão PWA (pronta para gerar o APK)","",
+"Compara nanoempreendedor, MEI, pessoa física com CNPJ técnico e Simples",
+"Nacional para várias profissões, mostrando CABE/NÃO CABE e o custo por mês",
+"e por ano. É um PWA: instala como app e funciona offline depois da primeira",
+"abertura.","",
+"## Arquivos deste ZIP","",
+"- `index.html` — a calculadora (já ligada ao manifest e ao service worker)",
+"- `manifest.json` — nome, cores e ícones do app",
+"- `sw.js` — service worker (cache offline)",
+"- `icon-192.png` e `icon-512.png` — ícones do app",
+"- `README.md` — este passo a passo","",
+"## 1. Subir no GitHub (mesmo repositório)","",
+"1. Descompacte o ZIP.",
+"2. Abra o repositório **Calculadora-impostos** no GitHub.",
+"3. Toque em **Add file → Upload files** e escolha os 5 arquivos:",
+"   `index.html`, `manifest.json`, `sw.js`, `icon-192.png` e `icon-512.png`.",
+"   Todos na **raiz** do repositório, sem pasta. O `index.html` novo substitui o atual.",
+"4. Toque em **Commit changes** para confirmar.","",
+"## 2. Conferir o GitHub Pages","",
+"1. Em **Settings → Pages**, confirme **Deploy from a branch**, branch `main`,",
+"   pasta `/(root)`, e salve se precisar.",
+"2. Espere 1–2 minutos e abra o link publicado:",
+"   https://willtrader2020.github.io/Calculadora-impostos/",
+"3. A calculadora tem que abrir normalmente. Se o navegador oferecer",
+"   **Instalar app**, é sinal de que o PWA foi reconhecido.","",
+"## 3. Gerar o APK no PWABuilder","",
+"1. Abra **pwabuilder.com**.",
+"2. Cole o link publicado — https://willtrader2020.github.io/Calculadora-impostos/ —",
+"   e toque em **Start**.",
+"3. Aguarde a análise: manifest, service worker e ícones devem aparecer aprovados.",
+"4. Toque em **Package For Stores → Android** e gere o pacote.",
+"5. Baixe o pacote gerado: dentro dele vem o APK para instalar direto no",
+"   celular (e o AAB, se um dia quiser publicar na Play Store). Guarde a",
+"   chave de assinatura que vier no pacote.","",
 "## Aviso","",
 "Estimativa simplificada para comparação entre modelos, não é apuração oficial.",
 "O teto do MEI de 2027 e as alíquotas finais de CBS/IBS dependem de confirmação.",
 "Confirme com um contador antes de abrir ou fechar empresa.",""
   ].join("\n");
-  var manifest=JSON.stringify({name:"Calculadora de Impostos",short_name:"Impostos",
-    start_url:"./index.html",display:"standalone",background_color:"#0b5c46",theme_color:"#0b5c46",lang:"pt-BR"},null,2);
-  var blob=makeZip([
-    {name:"calculadora-de-impostos/index.html",content:html},
-    {name:"calculadora-de-impostos/README.md",content:readme},
-    {name:"calculadora-de-impostos/manifest.webmanifest",content:manifest}
-  ]);
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download="calculadora-de-impostos.zip";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-  toast("ZIP baixado ✓ Suba os arquivos no GitHub");
+  Promise.all([makeIcon(192),makeIcon(512)]).then(function(icons){
+    var blob=makeZip([
+      {name:"index.html",content:html},
+      {name:"manifest.json",content:manifest},
+      {name:"sw.js",content:sw},
+      {name:"icon-192.png",content:icons[0]},
+      {name:"icon-512.png",content:icons[1]},
+      {name:"README.md",content:readme}
+    ]);
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download="calculadora-de-impostos-pwa.zip";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+    toast("ZIP PWA baixado ✓ Suba os 5 arquivos na raiz do repositório");
+  }).catch(function(){toast("Não consegui gerar o ZIP neste aparelho")});
 };
 </script>
-</body>
-</html>
+
+
+</body></html>
